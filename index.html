@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KINETA — Motion That Explains | Interactive Motion Monograph</title>
+  <meta name="description" content="An interactive architectural treatise on physics, relational coupling, narrative pacing, iterative calibration, and restraint in digital interface motion.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23151D1B' stroke='%23DFAA49' stroke-width='1.5'/%3E%3Cline x1='12' y1='2' x2='12' y2='9.2' stroke='%23F2EDE3' stroke-width='1.5'/%3E%3Cline x1='12' y1='14.8' x2='18.2' y2='18.2' stroke='%234BA68D' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='2.4' fill='%23E05A3C'/%3E%3C/svg%3E">
+
+  <!-- Editorial Display, Sans & Technical Monospace Fonts with robust system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#top" class="brand-mark" aria-label="KINETA Home">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="2.2" fill="#B83E24"/>
+          <line x1="12" y1="2.5" x2="12" y2="9.2" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="12" y1="14.8" x2="18.2" y2="18.2" stroke="#1E5245" stroke-width="1.5"/>
+        </svg>
+        <span>Kineta</span>
+      </a>
+
+      <nav class="masthead-nav" aria-label="Treatise plates">
+        <ul>
+          <li><a class="nav-plate-link" href="#plate-01" data-plate-link="plate-01"><span class="nav-index">01</span><span class="nav-label">Physics</span></a></li>
+          <li><a class="nav-plate-link" href="#plate-02" data-plate-link="plate-02"><span class="nav-index">02</span><span class="nav-label">Coupling</span></a></li>
+          <li><a class="nav-plate-link" href="#plate-03" data-plate-link="plate-03"><span class="nav-index">03</span><span class="nav-label">Beats</span></a></li>
+          <li><a class="nav-plate-link" href="#plate-04" data-plate-link="plate-04"><span class="nav-index">04</span><span class="nav-label">Calibration</span></a></li>
+          <li><a class="nav-plate-link" href="#plate-05" data-plate-link="plate-05"><span class="nav-index">05</span><span class="nav-label">Instruments</span></a></li>
+          <li><a class="nav-plate-link" href="#plate-06" data-plate-link="plate-06"><span class="nav-index">06</span><span class="nav-label">Restraint</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="masthead-actions">
+        <a href="https://github.com/RIZKI-KUDENG" class="watermark-link" target="_blank" rel="noopener noreferrer" aria-label="by rizki-kudeng — GitHub Profile">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          <span>by rizki-kudeng</span>
+        </a>
+        <button id="global-motion-toggle" type="button" class="btn btn-sm">
+          <svg id="global-motion-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none">
+            <rect x="4" y="3" width="2.5" height="10" fill="currentColor"/>
+            <rect x="9.5" y="3" width="2.5" height="10" fill="currentColor"/>
+          </svg>
+          <span id="global-motion-label">Pause all</span>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress-bar" class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content" class="monograph-main">
+    <!-- ================================================================
+         HERO SPREAD — Asymmetric Editorial + Interactive Pendulum Sculpture
+         ================================================================ -->
+    <section id="top" class="container hero-spread" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span>Interactive Monograph · Folio I</span>
+          <span class="hero-eyebrow-sep" aria-hidden="true">·</span>
+          <a href="https://github.com/RIZKI-KUDENG" class="hero-author-link" target="_blank" rel="noopener noreferrer">by rizki-kudeng</a>
+        </div>
+        <h1 id="hero-heading" tabindex="-1">Motion That Explains</h1>
+        <p class="hero-lead">
+          Digital movement earns its place only when it clarifies mass, hierarchy, or cause and effect. This six-plate treatise turns animation theory into tactile instruments you can interrupt, scrub, misalign, and calibrate by hand.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#plate-01" class="btn btn-primary">
+            <span>Enter Plate 01</span>
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </a>
+          <a href="#plate-05" class="btn btn-quiet">Open Gimbal Rig</a>
+        </div>
+        <dl class="hero-spec-strip">
+          <div class="hero-spec-item">
+            <dt>Plates</dt>
+            <dd>06 Live Labs</dd>
+          </div>
+          <div class="hero-spec-item">
+            <dt>Solver</dt>
+            <dd>Sub-stepped ODE</dd>
+          </div>
+          <div class="hero-spec-item">
+            <dt>Discipline</dt>
+            <dd>Zero Ornament</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="chamber" style="margin:0;">
+        <div class="chamber-header">
+          <span class="chamber-title">
+            <span class="chamber-title-dot" aria-hidden="true"></span>
+            FIG. 00 · Equilibrium Pendulum
+          </span>
+          <div class="control-group">
+            <button id="hero-impulse-btn" type="button" class="btn btn-sm btn-accent">
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+                <path d="M2 10l4-6 3 4 5-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+              </svg>
+              <span>Apply impulse</span>
+            </button>
+            <button id="hero-pause-btn" type="button" class="btn btn-sm">
+              <span id="hero-pause-label">Pause</span>
+            </button>
+          </div>
+        </div>
+        <div class="chamber-stage">
+          <svg id="hero-sculpture-svg" class="lab-svg" viewBox="0 0 540 380" role="img" aria-labelledby="hero-svg-title">
+            <title id="hero-svg-title">Interactive Bauhaus equilibrium pendulum and vernier scale responding to impulse and pointer tilt</title>
+            <!-- Technical drafting grid arcs -->
+            <circle cx="270" cy="64" r="218" fill="none" stroke="#33433E" stroke-width="1" stroke-dasharray="3 6"/>
+            <circle cx="270" cy="64" r="154" fill="none" stroke="#24312D" stroke-width="1"/>
+            <line x1="52" y1="64" x2="488" y2="64" stroke="#33433E" stroke-width="1"/>
+            <line x1="270" y1="24" x2="270" y2="352" stroke="#24312D" stroke-width="1" stroke-dasharray="4 6"/>
+
+            <!-- Bottom Vernier Protractor Arc -->
+            <path d="M 100 218 A 226 226 0 0 0 440 218" fill="none" stroke="#5E736C" stroke-width="1.5"/>
+            <g id="hero-vernier-ticks" stroke="#9BA7A2" stroke-width="1"></g>
+
+            <!-- Structural support bracket -->
+            <rect x="218" y="48" width="104" height="16" fill="#1E2926" stroke="#5E736C" stroke-width="1"/>
+            <circle cx="232" cy="56" r="2.5" fill="#9BA7A2"/>
+            <circle cx="308" cy="56" r="2.5" fill="#9BA7A2"/>
+
+            <!-- Damped trail arc -->
+            <path id="hero-trail-arc" d="" fill="none" stroke="#E05A3C" stroke-width="2" opacity="0.45"/>
+
+            <!-- Secondary counterweight arm (coupled opposite phase) -->
+            <g id="hero-secondary-arm" transform="translate(270 64)">
+              <line x1="0" y1="0" x2="0" y2="148" stroke="#4BA68D" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <circle cx="0" cy="148" r="10" fill="#151D1B" stroke="#4BA68D" stroke-width="2"/>
+              <circle cx="0" cy="148" r="3" fill="#4BA68D"/>
+            </g>
+
+            <!-- Primary Pendulum Assembly -->
+            <g id="hero-pendulum-arm" transform="translate(270 64)">
+              <rect x="-2.5" y="0" width="5" height="222" fill="#F2EDE3"/>
+              <!-- Geometric Bauhaus Bob -->
+              <rect x="-28" y="198" width="56" height="44" rx="2" fill="#1E2926" stroke="#DFAA49" stroke-width="2"/>
+              <circle cx="0" cy="220" r="12" fill="#E05A3C"/>
+              <circle cx="0" cy="220" r="4" fill="#101615"/>
+              <!-- Precision Vernier Needle -->
+              <polygon points="-4,242 4,242 0,264" fill="#DFAA49"/>
+            </g>
+
+            <!-- Pivot Bearing -->
+            <circle cx="270" cy="64" r="14" fill="#151D1B" stroke="#F2EDE3" stroke-width="2"/>
+            <circle cx="270" cy="64" r="5" fill="#DFAA49"/>
+
+            <!-- Coordinate Labels -->
+            <text x="24" y="34" fill="#9BA7A2" font-family="IBM Plex Mono, monospace" font-size="11">AXIS 00 / FREE OSCILLATION</text>
+            <text x="24" y="362" fill="#9BA7A2" font-family="IBM Plex Mono, monospace" font-size="11">CLICK CHAMBER TO PERTURB</text>
+          </svg>
+        </div>
+        <figcaption class="chamber-dock">
+          <div class="telemetry-strip">
+            <span class="telemetry-pair"><span class="t-label">θ</span><span id="hero-telem-angle" class="t-val brass">0.0°</span></span>
+            <span class="telemetry-pair"><span class="t-label">ω</span><span id="hero-telem-vel" class="t-val vermilion">0.0°/s</span></span>
+            <span class="telemetry-pair"><span class="t-label">ζ</span><span id="hero-telem-damp" class="t-val pine">0.14</span></span>
+          </div>
+          <span class="telemetry-pair mono" style="font-size:0.7rem;color:var(--ink-dark-muted);">Damped harmonic reference</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ================================================================
+         PLATE 01 — Physics Over Presets (Split 5/7)
+         ================================================================ -->
+    <section id="plate-01" class="container plate" aria-labelledby="plate-01-heading">
+      <div class="plate-meta-row">
+        <div class="plate-index-group">
+          <span class="plate-chamfer" aria-hidden="true">01</span>
+          <span class="plate-kicker">Foundations · Dynamics</span>
+        </div>
+        <span class="plate-citation">Ref. Second-order spring vs. fixed duration</span>
+      </div>
+
+      <div class="layout-split-5-7">
+        <div class="sticky-prose">
+          <h2 id="plate-01-heading">Physics Over Presets</h2>
+          <p>
+            Fixed-duration easing curves assume the user sits politely until an animation finishes. Real people tap twice, reverse scrolls, and cancel sheets halfway through.
+          </p>
+          <p>
+            A linear or cubic-bezier transition discards existing momentum and snaps to a new timer whenever its target flips. A damped spring carries velocity straight across the interruption—turning abrupt reversals into a continuous physical arc.
+          </p>
+          <div class="principle-note vermilion">
+            <strong>Try Breaking It</strong>
+            <p>Press <em>Trigger target</em>, then hit <em>Interrupt mid-flight</em> before the shuttles arrive. Watch the top two markers kink sharply while the pine spring bends cleanly through its momentum.</p>
+          </div>
+        </div>
+
+        <figure class="chamber" style="margin:0;">
+          <div class="chamber-header">
+            <span class="chamber-title">
+              <span class="chamber-title-dot" aria-hidden="true"></span>
+              FIG. 01 · Momentum Under Interruption
+            </span>
+            <div class="control-group">
+              <button id="p1-trigger-btn" type="button" class="btn btn-sm btn-accent">Trigger target</button>
+              <button id="p1-interrupt-btn" type="button" class="btn btn-sm">Interrupt mid-flight</button>
+              <button id="p1-pause-btn" type="button" class="btn btn-sm">Pause</button>
+            </div>
+          </div>
+
+          <div class="chamber-stage">
+            <div class="legend-bar">
+              <span class="legend-chip"><span class="legend-swatch" style="background:#9BA7A2;"></span>Linear (650 ms)</span>
+              <span class="legend-chip"><span class="legend-swatch" style="background:#DFAA49;"></span>Ease-Out Cubic (650 ms)</span>
+              <span class="legend-chip"><span class="legend-swatch" style="background:#4BA68D;"></span>Damped Spring (k=170, c=18)</span>
+            </div>
+
+            <svg id="p1-tracks-svg" class="lab-svg" viewBox="0 0 680 300" role="img" aria-labelledby="p1-svg-title">
+              <title id="p1-svg-title">Comparative track showing linear, ease-out cubic, and damped spring shuttles plus a live displacement oscillograph</title>
+              <!-- Vertical start/target markers -->
+              <line x1="130" y1="22" x2="130" y2="162" stroke="#33433E" stroke-width="1" stroke-dasharray="3 4"/>
+              <line x1="630" y1="22" x2="630" y2="162" stroke="#33433E" stroke-width="1" stroke-dasharray="3 4"/>
+              <line id="p1-target-line" x1="130" y1="18" x2="130" y2="166" stroke="#E05A3C" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+              <!-- Track Labels -->
+              <text x="20" y="54" fill="#9BA7A2" font-family="IBM Plex Mono, monospace" font-size="11">LINEAR</text>
+              <text x="20" y="99" fill="#DFAA49" font-family="IBM Plex Mono, monospace" font-size="11">EASE-OUT</text>
+              <text x="20" y="144" fill="#4BA68D" font-family="IBM Plex Mono, monospace" font-size="11">SPRING</text>
+
+              <!-- Rails -->
+              <line x1="130" y1="50" x2="630" y2="50" stroke="#263430" stroke-width="4"/>
+              <line x1="130" y1="95" x2="630" y2="95" stroke="#263430" stroke-width="4"/>
+              <line x1="130" y1="140" x2="630" y2="140" stroke="#263430" stroke-width="4"/>
+
+              <!-- Velocity Tail Vectors -->
+              <line id="p1-vel-linear" x1="130" y1="50" x2="130" y2="50" stroke="#9BA7A2" stroke-width="2" opacity="0.6"/>
+              <line id="p1-vel-ease" x1="130" y1="95" x2="130" y2="95" stroke="#DFAA49" stroke-width="2" opacity="0.7"/>
+              <line id="p1-vel-spring" x1="130" y1="140" x2="130" y2="140" stroke="#4BA68D" stroke-width="2" opacity="0.85"/>
+
+              <!-- Shuttles -->
+              <rect id="p1-shuttle-linear" x="121" y="40" width="18" height="20" rx="2" fill="#9BA7A2"/>
+              <polygon id="p1-shuttle-ease" points="130,83 141,95 130,107 119,95" fill="#DFAA49"/>
+              <circle id="p1-shuttle-spring" cx="130" cy="140" r="11" fill="#4BA68D"/>
+              <circle id="p1-shuttle-spring-core" cx="130" cy="140" r="3.5" fill="#101615"/>
+
+              <!-- Live Displacement Oscillograph -->
+              <rect x="20" y="182" width="640" height="102" fill="#0D1211" stroke="#33433E" stroke-width="1"/>
+              <line x1="20" y1="233" x2="660" y2="233" stroke="#1E2926" stroke-width="1"/>
+              <text x="30" y="198" fill="#9BA7A2" font-family="IBM Plex Mono, monospace" font-size="10">DISPLACEMENT x(t)</text>
+              <text x="580" y="198" fill="#E05A3C" font-family="IBM Plex Mono, monospace" font-size="10" id="p1-event-badge">READY</text>
+
+              <path id="p1-graph-linear" d="" fill="none" stroke="#9BA7A2" stroke-width="1.5"/>
+              <path id="p1-graph-ease" d="" fill="none" stroke="#DFAA49" stroke-width="1.75"/>
+              <path id="p1-graph-spring" d="" fill="none" stroke="#4BA68D" stroke-width="2.25"/>
+            </svg>
+          </div>
+
+          <figcaption class="chamber-dock">
+            <div class="telemetry-strip">
+              <span class="telemetry-pair"><span class="t-label">Target</span><span id="p1-telem-target" class="t-val vermilion">0%</span></span>
+              <span class="telemetry-pair"><span class="t-label">Spring v</span><span id="p1-telem-vel" class="t-val pine">0.00</span></span>
+              <span class="telemetry-pair"><span class="t-label">Reversals</span><span id="p1-telem-reversals" class="t-val brass">0</span></span>
+            </div>
+            <span class="mono" style="font-size:0.7rem;color:var(--ink-dark-muted);">Velocity continuity test</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PLATE 02 — Relational Coupling (Full-Span 12-Col Bench)
+         ================================================================ -->
+    <section id="plate-02" class="container plate" aria-labelledby="plate-02-heading">
+      <div class="plate-meta-row">
+        <div class="plate-index-group">
+          <span class="plate-chamfer" aria-hidden="true">02</span>
+          <span class="plate-kicker">Kinematics · Hierarchy</span>
+        </div>
+        <span class="plate-citation">Ref. Follow-through &amp; phase lag</span>
+      </div>
+
+      <div class="plate-header-split">
+        <h2 id="plate-02-heading">Relational Coupling</h2>
+        <div class="plate-header-notes">
+          <p>
+            Generative tools often move parts in isolation: an eye shifts while the head stays frozen, or a card glides while its contents remain bolted to the frame. Physical systems never travel as unrelated islands.
+          </p>
+          <p>
+            Compare the two modes below. In a coupled kinematic chain, impulse enters the primary drive arm, transfers through a damped collar with deliberate phase lag, and settles in the floating optical aperture.
+          </p>
+        </div>
+      </div>
+
+      <figure class="chamber" style="margin:0;">
+        <div class="chamber-header">
+          <div class="tablist" role="tablist" aria-label="Kinematics coupling mode">
+            <button id="p2-tab-uncoupled" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="p2-stage-panel" data-mode="uncoupled">
+              Uncoupled (Naive)
+            </button>
+            <button id="p2-tab-coupled" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="p2-stage-panel" data-mode="coupled">
+              Coupled (Kinematic Chain)
+            </button>
+          </div>
+          <div class="control-group">
+            <button id="p2-impulse-btn" type="button" class="btn btn-sm btn-accent">Send impulse</button>
+            <button id="p2-pause-btn" type="button" class="btn btn-sm">Pause</button>
+          </div>
+        </div>
+
+        <div id="p2-stage-panel" role="tabpanel" aria-labelledby="p2-tab-coupled" class="chamber-stage">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;padding-bottom:0.35rem;border-bottom:1px solid #24312D;">
+            <span id="p2-mode-caption" class="mono" style="font-size:0.72rem;color:#4BA68D;letter-spacing:0.04em;">COUPLED: TORQUE PROPAGATES THROUGH DAMPED LINKS</span>
+            <span class="mono" style="font-size:0.68rem;color:#9BA7A2;letter-spacing:0.04em;">MASS RATIO 1.0 : 0.62 : 0.28 · CLICK STAGE TO JUMP</span>
+          </div>
+          <svg id="coupling-svg" class="lab-svg" viewBox="0 0 920 330" role="img" aria-labelledby="p2-svg-title">
+            <title id="p2-svg-title">Three-tier concentric optical linkage comparing uncoupled motion against a hierarchically coupled kinematic chain</title>
+            <!-- Technical baseline rails -->
+            <line x1="60" y1="170" x2="860" y2="170" stroke="#24312D" stroke-width="1"/>
+            <line x1="460" y1="24" x2="460" y2="316" stroke="#24312D" stroke-width="1" stroke-dasharray="4 6"/>
+            <circle cx="460" cy="170" r="128" fill="none" stroke="#33433E" stroke-width="1" stroke-dasharray="2 6"/>
+            <circle cx="460" cy="170" r="88" fill="none" stroke="#24312D" stroke-width="1"/>
+
+            <!-- Target Beacon -->
+            <g id="p2-target-beacon" transform="translate(650 170)">
+              <circle r="18" fill="none" stroke="#E05A3C" stroke-width="1.25" stroke-dasharray="4 3"/>
+              <line x1="-24" y1="0" x2="24" y2="0" stroke="#E05A3C" stroke-width="1"/>
+              <line x1="0" y1="-24" x2="0" y2="24" stroke="#E05A3C" stroke-width="1"/>
+              <circle r="4" fill="#E05A3C"/>
+              <line x1="0" y1="-24" x2="0" y2="-130" stroke="#E05A3C" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+              <rect x="-26" y="-149" width="52" height="17" rx="1" fill="#101615" stroke="#E05A3C" stroke-width="1"/>
+              <text y="-137" text-anchor="middle" fill="#E05A3C" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">TARGET</text>
+            </g>
+
+            <!-- Coupling force tether lines -->
+            <line id="p2-tether-1" x1="460" y1="170" x2="460" y2="170" stroke="#DFAA49" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <line id="p2-tether-2" x1="460" y1="170" x2="460" y2="170" stroke="#4BA68D" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+            <!-- Tier 1: Primary Drive Housing -->
+            <g id="p2-tier-primary" transform="translate(460 170)">
+              <rect x="-112" y="-112" width="224" height="224" rx="2" fill="none" stroke="#E05A3C" stroke-width="2" opacity="0.9"/>
+              <rect x="-116" y="-16" width="8" height="32" fill="#E05A3C"/>
+              <rect x="108" y="-16" width="8" height="32" fill="#E05A3C"/>
+              <text x="-104" y="-120" fill="#E05A3C" font-family="IBM Plex Mono, monospace" font-size="10">PRIMARY DRIVE</text>
+            </g>
+
+            <!-- Tier 2: Secondary Gimbal Collar -->
+            <g id="p2-tier-secondary" transform="translate(460 170)">
+              <circle r="76" fill="#151D1B" fill-opacity="0.72" stroke="#DFAA49" stroke-width="2.2"/>
+              <line x1="-76" y1="0" x2="-60" y2="0" stroke="#DFAA49" stroke-width="2.5"/>
+              <line x1="60" y1="0" x2="76" y2="0" stroke="#DFAA49" stroke-width="2.5"/>
+              <line x1="0" y1="-76" x2="0" y2="-60" stroke="#DFAA49" stroke-width="2.5"/>
+              <line x1="0" y1="60" x2="0" y2="76" stroke="#DFAA49" stroke-width="2.5"/>
+            </g>
+
+            <!-- Tier 3: Floating Aperture Vernier -->
+            <g id="p2-tier-aperture" transform="translate(460 170)">
+              <polygon points="0,-34 34,0 0,34 -34,0" fill="#1E2926" stroke="#4BA68D" stroke-width="2.5"/>
+              <circle r="11" fill="#4BA68D"/>
+              <circle r="4" fill="#101615"/>
+            </g>
+
+          </svg>
+        </div>
+
+        <div class="coupling-meters" aria-label="Live component displacement telemetry">
+          <div class="meter-item">
+            <div class="meter-head"><span>Primary Rotor</span><span id="p2-meter-1-val">0%</span></div>
+            <div class="meter-track"><div id="p2-meter-1-bar" class="meter-fill primary"></div></div>
+          </div>
+          <div class="meter-item">
+            <div class="meter-head"><span>Secondary Collar</span><span id="p2-meter-2-val">0%</span></div>
+            <div class="meter-track"><div id="p2-meter-2-bar" class="meter-fill secondary"></div></div>
+          </div>
+          <div class="meter-item">
+            <div class="meter-head"><span>Stabilizer Aperture</span><span id="p2-meter-3-val">0%</span></div>
+            <div class="meter-track"><div id="p2-meter-3-bar" class="meter-fill aperture"></div></div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- ================================================================
+         PLATE 03 — Story in Four Beats (Asymmetric 4/8)
+         ================================================================ -->
+    <section id="plate-03" class="container plate" aria-labelledby="plate-03-heading">
+      <div class="plate-meta-row">
+        <div class="plate-index-group">
+          <span class="plate-chamfer" aria-hidden="true">03</span>
+          <span class="plate-kicker">Narrative · Choreography</span>
+        </div>
+        <span class="plate-citation">Ref. Dramatic arc over uniform motion</span>
+      </div>
+
+      <div class="layout-split-4-8">
+        <div class="prose-stack">
+          <h2 id="plate-03-heading">Story in Four Beats</h2>
+          <p>
+            Even a 600-millisecond state transition holds a miniature plot. Splitting motion into distinct emotional beats gives you vocabulary to inspect what feels flat, rushed, or unearned.
+          </p>
+
+          <div class="beat-list" role="tablist" aria-label="Animation narrative beats" aria-orientation="vertical">
+            <button id="beat-tab-0" class="beat-tab-item" type="button" role="tab" aria-selected="true" aria-controls="p3-stage-panel" data-beat="0">
+              <span class="beat-num">I.</span>
+              <span><span class="beat-title">Anticipation</span><span class="beat-range">0.00 – 0.22 · Coil &amp; compress</span></span>
+            </button>
+            <button id="beat-tab-1" class="beat-tab-item" type="button" role="tab" aria-selected="false" aria-controls="p3-stage-panel" data-beat="1">
+              <span class="beat-num">II.</span>
+              <span><span class="beat-title">Impulse</span><span class="beat-range">0.22 – 0.56 · Directional release</span></span>
+            </button>
+            <button id="beat-tab-2" class="beat-tab-item" type="button" role="tab" aria-selected="false" aria-controls="p3-stage-panel" data-beat="2">
+              <span class="beat-num">III.</span>
+              <span><span class="beat-title">Overshoot</span><span class="beat-range">0.56 – 0.78 · Elastic crest</span></span>
+            </button>
+            <button id="beat-tab-3" class="beat-tab-item" type="button" role="tab" aria-selected="false" aria-controls="p3-stage-panel" data-beat="3">
+              <span class="beat-num">IV.</span>
+              <span><span class="beat-title">Settle</span><span class="beat-range">0.78 – 1.00 · Architectural lock</span></span>
+            </button>
+          </div>
+        </div>
+
+        <figure class="chamber" style="margin:0;">
+          <div class="chamber-header">
+            <span class="chamber-title">
+              <span class="chamber-title-dot" aria-hidden="true"></span>
+              FIG. 03 · Beat Choreographer
+            </span>
+            <div class="control-group">
+              <button id="p3-play-btn" type="button" class="btn btn-sm btn-accent">Pause</button>
+            </div>
+          </div>
+
+          <div id="p3-stage-panel" role="tabpanel" aria-labelledby="beat-tab-0" class="chamber-stage">
+            <svg id="beats-svg" class="lab-svg" viewBox="0 0 680 280" role="img" aria-labelledby="p3-svg-title">
+              <title id="p3-svg-title">Animated architectural prism demonstrating anticipation, impulse, overshoot, and settle alongside a synchronized velocity graph</title>
+              <!-- Framing rails -->
+              <line x1="110" y1="106" x2="570" y2="106" stroke="#24312D" stroke-width="1"/>
+              <line x1="180" y1="32" x2="180" y2="174" stroke="#33433E" stroke-width="1" stroke-dasharray="3 4"/>
+              <line x1="500" y1="32" x2="500" y2="174" stroke="#33433E" stroke-width="1" stroke-dasharray="3 4"/>
+              <text x="180" y="24" text-anchor="middle" fill="#9BA7A2" font-family="IBM Plex Mono, monospace" font-size="10">ORIGIN</text>
+              <text x="500" y="24" text-anchor="middle" fill="#4BA68D" font-family="IBM Plex Mono, monospace" font-size="10">DESTINATION</text>
+
+              <!-- Ghost origin bracket -->
+              <rect x="150" y="76" width="60" height="60" fill="none" stroke="#33433E" stroke-width="1"/>
+              <!-- Ghost lock target bracket -->
+              <rect x="470" y="76" width="60" height="60" fill="none" stroke="#4BA68D" stroke-width="1" stroke-dasharray="4 4"/>
+
+              <!-- Dynamic Prism Assembly -->
+              <g id="p3-prism-group" transform="translate(180 106)">
+                <!-- Outer flare wings (visible on overshoot) -->
+                <line id="p3-flare-l" x1="-36" y1="-22" x2="-36" y2="22" stroke="#E05A3C" stroke-width="2" opacity="0"/>
+                <line id="p3-flare-r" x1="36" y1="-22" x2="36" y2="22" stroke="#E05A3C" stroke-width="2" opacity="0"/>
+                <rect id="p3-prism-body" x="-30" y="-30" width="60" height="60" rx="2" fill="#1E2926" stroke="#DFAA49" stroke-width="2.5"/>
+                <rect id="p3-prism-core" x="-12" y="-12" width="24" height="24" rx="1" fill="#E05A3C"/>
+              </g>
+
+              <!-- Velocity Curve Track -->
+              <rect x="28" y="190" width="624" height="74" fill="#0D1211" stroke="#33433E" stroke-width="1"/>
+              <!-- Beat bands -->
+              <rect x="28" y="190" width="137.3" height="74" fill="#DFAA49" fill-opacity="0.06"/>
+              <rect x="165.3" y="190" width="212.2" height="74" fill="#E05A3C" fill-opacity="0.08"/>
+              <rect x="377.5" y="190" width="137.3" height="74" fill="#4BA68D" fill-opacity="0.07"/>
+              <line x1="28" y1="240" x2="652" y2="240" stroke="#24312D" stroke-width="1"/>
+              <!-- Pre-computed velocity/displacement path -->
+              <path id="p3-curve-path" d="" fill="none" stroke="#4BA68D" stroke-width="2"/>
+              <line id="p3-playhead-line" x1="28" y1="190" x2="28" y2="264" stroke="#F2EDE3" stroke-width="1.5"/>
+              <circle id="p3-playhead-dot" cx="28" cy="240" r="4.5" fill="#E05A3C" stroke="#101615" stroke-width="1.5"/>
+              <text x="36" y="206" fill="#9BA7A2" font-family="IBM Plex Mono, monospace" font-size="9.5">I. ANTICIPATE</text>
+              <text x="174" y="206" fill="#9BA7A2" font-family="IBM Plex Mono, monospace" font-size="9.5">II. IMPULSE</text>
+              <text x="386" y="206" fill="#9BA7A2" font-family="IBM Plex Mono, monospace" font-size="9.5">III. OVERSHOOT</text>
+              <text x="524" y="206" fill="#9BA7A2" font-family="IBM Plex Mono, monospace" font-size="9.5">IV. SETTLE</text>
+            </svg>
+          </div>
+
+          <div class="scrubber-dock">
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <label for="beats-scrubber">Timeline Scrub (normalized progress)</label>
+                <output id="beats-scrubber-out" for="beats-scrubber">t = 0.00</output>
+              </div>
+              <input id="beats-scrubber" class="kineta-slider" type="range" min="0" max="1000" value="0">
+            </div>
+            <div id="p3-commentary" class="beat-commentary">
+              <strong>I. Anticipation</strong> A brief counter-shift stores kinetic energy before travel, signaling intent so the eye tracks where the element is about to move.
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PLATE 04 — Iterative Calibration (Reversed Split 7/5)
+         ================================================================ -->
+    <section id="plate-04" class="container plate" aria-labelledby="plate-04-heading">
+      <div class="plate-meta-row">
+        <div class="plate-index-group">
+          <span class="plate-chamfer" aria-hidden="true">04</span>
+          <span class="plate-kicker">Process · Critique</span>
+        </div>
+        <span class="plate-citation">Ref. Diagnosing rough drafts before shipping</span>
+      </div>
+
+      <div class="layout-split-7-5">
+        <figure class="chamber" style="margin:0;">
+          <div class="chamber-header">
+            <div class="tablist" role="tablist" aria-label="Calibration stages">
+              <button id="p4-tab-0" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="p4-stage-panel" data-stage="0">01 Naive</button>
+              <button id="p4-tab-1" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="p4-stage-panel" data-stage="1">02 Diagnosed</button>
+              <button id="p4-tab-2" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="p4-stage-panel" data-stage="2">03 Re-timed</button>
+              <button id="p4-tab-3" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="p4-stage-panel" data-stage="3">04 Calibrated</button>
+            </div>
+            <div class="control-group">
+              <button id="p4-replay-btn" type="button" class="btn btn-sm btn-accent">Replay</button>
+              <button id="p4-slowmo-btn" type="button" class="btn btn-sm" aria-pressed="false">0.25× Slow-Mo</button>
+              <button id="p4-overlay-btn" type="button" class="btn btn-sm" aria-pressed="true">Diagnostic Overlay</button>
+            </div>
+          </div>
+
+          <div id="p4-stage-panel" role="tabpanel" aria-labelledby="p4-tab-0" class="calibration-viewport has-diag">
+            <div class="diag-stage-wrap">
+              <div id="p4-diag-banner" class="diag-banner is-visible" aria-hidden="true">
+                <span id="p4-diag-axis" class="diag-pill">↑ LINEAR 820ms</span>
+                <span id="p4-diag-note" class="diag-pill">NO STAGGER</span>
+              </div>
+
+              <article id="p4-proto-card" class="proto-card diag-frame-active">
+                <div id="p4-el-head" class="proto-head">
+                  <div class="proto-thumb" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <rect x="4" y="4" width="16" height="16" stroke="#DFAA49" stroke-width="1.5"/>
+                      <circle cx="12" cy="12" r="4" fill="#E05A3C"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="proto-title">Folio Entry · No. 14</div>
+                    <div class="proto-sub">Optical Calibration Dossier</div>
+                  </div>
+                </div>
+                <p id="p4-el-body" class="proto-body">
+                  Staggered choreography establishes reading order so users parse identity, context, and action without competing movement.
+                </p>
+                <div id="p4-el-metrics" class="proto-metrics">
+                  <div class="proto-metric-box"><span>Entry Span</span><strong id="p4-metric-span">820 ms</strong></div>
+                  <div class="proto-metric-box"><span>Curve</span><strong id="p4-metric-curve">linear</strong></div>
+                </div>
+                <div id="p4-el-action" class="proto-action-bar">
+                  <span>Inspect plate notes</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </article>
+
+              <!-- Toggleable Responsive Vector Diagram Rail (never overlaps card or clips) -->
+              <svg id="p4-diagnostic-svg" class="diag-vector-rail is-visible" viewBox="0 0 384 36" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                  <marker id="diag-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#E05A3C"/>
+                  </marker>
+                  <marker id="diag-arrow-ochre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#DFAA49"/>
+                  </marker>
+                  <marker id="diag-arrow-pine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4BA68D"/>
+                  </marker>
+                </defs>
+                <g id="p4-diag-content"></g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="diag-waterfall" aria-label="Component entry timing waterfall">
+            <div class="waterfall-row">
+              <span>Card Shell</span>
+              <div class="waterfall-track"><div id="wf-shell" class="waterfall-bar"></div></div>
+              <span id="wf-shell-ms">0–820ms</span>
+            </div>
+            <div class="waterfall-row">
+              <span>Header / Mark</span>
+              <div class="waterfall-track"><div id="wf-head" class="waterfall-bar"></div></div>
+              <span id="wf-head-ms">0–820ms</span>
+            </div>
+            <div class="waterfall-row">
+              <span>Copy &amp; Data</span>
+              <div class="waterfall-track"><div id="wf-body" class="waterfall-bar"></div></div>
+              <span id="wf-body-ms">0–820ms</span>
+            </div>
+            <div class="waterfall-row">
+              <span>Action Bar</span>
+              <div class="waterfall-track"><div id="wf-action" class="waterfall-bar"></div></div>
+              <span id="wf-action-ms">0–820ms</span>
+            </div>
+          </div>
+        </figure>
+
+        <div class="plate-prose-col prose-stack">
+          <h2 id="plate-04-heading">Iterative Calibration</h2>
+          <p>
+            First passes almost never land cleanly. Sluggish durations, conflicting arrival directions, and flat simultaneous fades hide in plain sight at normal playback speed.
+          </p>
+          <p>
+            Slow the prototype down to <strong>0.25×</strong> and toggle the <strong>Diagnostic Overlay</strong>. Naming exact timing overlaps and focal-path collisions turns vague taste (“feels sluggish”) into surgical edits.
+          </p>
+          <div id="p4-critique-card" class="stage-critique-card">
+            <span id="p4-critique-label" class="critique-label">Stage 01 · Naive First Pass</span>
+            <p id="p4-critique-text">
+              Every child travels simultaneously with an unshaped linear curve across 820 ms. The card feels robotic because mass, reading order, and deceleration are missing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PLATE 05 — Build Your Own Instruments (Precision Gimbal Rig)
+         ================================================================ -->
+    <section id="plate-05" class="container plate" aria-labelledby="plate-05-heading">
+      <div class="plate-meta-row">
+        <div class="plate-index-group">
+          <span class="plate-chamfer" aria-hidden="true">05</span>
+          <span class="plate-kicker">Tooling · Precision Rigging</span>
+        </div>
+        <span class="plate-citation">Ref. Mathematical constraints &amp; CSS export</span>
+      </div>
+
+      <div class="plate-header-split">
+        <h2 id="plate-05-heading">Build Your Own Instruments</h2>
+        <div class="plate-header-notes">
+          <p>
+            When verbal direction stops being precise enough—exact deadzone thresholds, coupled outer-ring lag, or overshoot ratios—build a small mathematical instrument instead of writing longer prompts.
+          </p>
+          <p>
+            Drag the vermilion reticle directly inside the gimbal chamber (or use arrow keys / trajectory presets). Tune stiffness, damping, coupling, and deadzone to export a live CSS <code>linear()</code> spring curve.
+          </p>
+        </div>
+      </div>
+
+      <div class="rig-workbench">
+        <figure class="chamber" style="margin:0;">
+          <div class="chamber-header">
+            <span class="chamber-title">
+              <span class="chamber-title-dot" aria-hidden="true"></span>
+              FIG. 05 · Optical Gimbal &amp; Deadzone Rig
+            </span>
+            <div class="control-group">
+              <button id="rig-preset-orbit" type="button" class="btn btn-sm" aria-pressed="true">Orbit</button>
+              <button id="rig-preset-step" type="button" class="btn btn-sm">Step Jump</button>
+              <button id="rig-preset-center" type="button" class="btn btn-sm">Center</button>
+              <button id="rig-pause-btn" type="button" class="btn btn-sm">Pause</button>
+            </div>
+          </div>
+
+          <div class="chamber-stage">
+            <svg id="rig-svg" class="lab-svg" viewBox="0 0 640 400" role="img" aria-labelledby="p5-svg-title">
+              <title id="p5-svg-title">Interactive optical gimbal rig with draggable target reticle, deadzone radius, coupled inner and outer rings, and live displacement oscillograph</title>
+              <!-- Crosshair Drafting Axes -->
+              <line x1="20" y1="168" x2="620" y2="168" stroke="#24312D" stroke-width="1"/>
+              <line x1="320" y1="16" x2="320" y2="318" stroke="#24312D" stroke-width="1"/>
+              <circle cx="320" cy="168" r="126" fill="none" stroke="#33433E" stroke-width="1" stroke-dasharray="2 5"/>
+
+              <!-- Deadzone boundary circle (dynamic radius) -->
+              <circle id="rig-deadzone-ring" cx="320" cy="168" r="24" fill="#DFAA49" fill-opacity="0.06" stroke="#DFAA49" stroke-width="1.25" stroke-dasharray="4 3"/>
+
+              <!-- Outer Housing Ring (coupled via couplingRatio) -->
+              <g id="rig-outer-ring" transform="translate(320 168)">
+                <circle r="78" fill="none" stroke="#4BA68D" stroke-width="2.5"/>
+                <rect x="-83" y="-6" width="10" height="12" fill="#4BA68D"/>
+                <rect x="73" y="-6" width="10" height="12" fill="#4BA68D"/>
+                <rect x="-6" y="-83" width="12" height="10" fill="#4BA68D"/>
+                <rect x="-6" y="73" width="12" height="10" fill="#4BA68D"/>
+              </g>
+
+              <!-- Inner Optical Core -->
+              <g id="rig-inner-core" transform="translate(320 168)">
+                <circle r="34" fill="#1E2926" stroke="#F2EDE3" stroke-width="2"/>
+                <circle r="13" fill="#4BA68D" fill-opacity="0.22" stroke="#4BA68D" stroke-width="1.5"/>
+                <circle r="5" fill="#F2EDE3"/>
+              </g>
+
+              <!-- Leader Vector Line from Core to Target -->
+              <line id="rig-leader-line" x1="320" y1="168" x2="320" y2="168" stroke="#E05A3C" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+              <!-- Draggable Target Reticle -->
+              <g id="rig-target-handle" class="rig-target-handle" transform="translate(420 168)" tabindex="0" role="application" aria-label="Target reticle handle. Use arrow keys to nudge target position or drag with pointer.">
+                <circle r="20" fill="#E05A3C" fill-opacity="0.14" stroke="#E05A3C" stroke-width="1.75"/>
+                <line x1="-12" y1="0" x2="12" y2="0" stroke="#E05A3C" stroke-width="1.5"/>
+                <line x1="0" y1="-12" x2="0" y2="12" stroke="#E05A3C" stroke-width="1.5"/>
+                <circle r="3.5" fill="#E05A3C"/>
+              </g>
+
+              <!-- Bottom Real-Time Oscillograph -->
+              <rect x="20" y="330" width="600" height="58" fill="#0D1211" stroke="#33433E" stroke-width="1"/>
+              <line x1="20" y1="359" x2="620" y2="359" stroke="#1E2926" stroke-width="1"/>
+              <text x="30" y="345" fill="#9BA7A2" font-family="IBM Plex Mono, monospace" font-size="9.5">ΔX OSCILLOGRAPH (TARGET / CORE / OUTER)</text>
+              <path id="rig-osc-target" d="" fill="none" stroke="#E05A3C" stroke-width="1.25" opacity="0.7"/>
+              <path id="rig-osc-core" d="" fill="none" stroke="#F2EDE3" stroke-width="1.75"/>
+              <path id="rig-osc-outer" d="" fill="none" stroke="#4BA68D" stroke-width="1.75"/>
+
+              <!-- Live status corner badge -->
+              <text x="24" y="30" id="rig-deadzone-status" fill="#DFAA49" font-family="IBM Plex Mono, monospace" font-size="10.5">STATE: TRACKING</text>
+            </svg>
+          </div>
+
+          <figcaption class="chamber-dock">
+            <div class="telemetry-strip">
+              <span class="telemetry-pair"><span class="t-label">Δx</span><span id="rig-telem-dx" class="t-val vermilion">0px</span></span>
+              <span class="telemetry-pair"><span class="t-label">Δy</span><span id="rig-telem-dy" class="t-val vermilion">0px</span></span>
+              <span class="telemetry-pair"><span class="t-label">Zone</span><span id="rig-telem-zone" class="t-val brass">ACTIVE</span></span>
+              <span class="telemetry-pair"><span class="t-label">Settle</span><span id="rig-telem-settle" class="t-val pine">540ms</span></span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <aside class="rig-console" aria-label="Gimbal rig parameter console">
+          <div class="rig-console-body">
+            <div class="chamber-title" style="padding-bottom:var(--space-2);border-bottom:1px solid var(--rule-dark);">
+              <span class="chamber-title-dot" style="background:var(--accent-pine-dark);" aria-hidden="true"></span>
+              Spring &amp; Coupling Parameters
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <label for="rig-stiffness">Stiffness (k)</label>
+                <output id="rig-stiffness-out" for="rig-stiffness">180</output>
+              </div>
+              <input id="rig-stiffness" class="kineta-slider" type="range" min="40" max="420" value="180">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <label for="rig-damping">Damping (c)</label>
+                <output id="rig-damping-out" for="rig-damping">16</output>
+              </div>
+              <input id="rig-damping" class="kineta-slider" type="range" min="4" max="44" value="16">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <label for="rig-coupling">Outer Ring Coupling</label>
+                <output id="rig-coupling-out" for="rig-coupling">0.55</output>
+              </div>
+              <input id="rig-coupling" class="kineta-slider" type="range" min="0" max="100" value="55">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <label for="rig-deadzone">Deadzone Radius (px)</label>
+                <output id="rig-deadzone-out" for="rig-deadzone">24px</output>
+              </div>
+              <input id="rig-deadzone" class="kineta-slider" type="range" min="0" max="72" value="24">
+            </div>
+
+            <div class="rig-nudge-pad" aria-label="Directional target nudges">
+              <span class="mono" style="font-size:0.7rem;color:var(--ink-dark-muted);margin-right:auto;">Nudge Target:</span>
+              <button type="button" class="btn btn-sm" data-nudge="-24,0" aria-label="Nudge target left">←</button>
+              <button type="button" class="btn btn-sm" data-nudge="0,-24" aria-label="Nudge target up">↑</button>
+              <button type="button" class="btn btn-sm" data-nudge="0,24" aria-label="Nudge target down">↓</button>
+              <button type="button" class="btn btn-sm" data-nudge="24,0" aria-label="Nudge target right">→</button>
+            </div>
+          </div>
+
+          <div class="code-export-box">
+            <div class="code-export-head">
+              <span>Live CSS linear() Export</span>
+              <button id="rig-copy-css-btn" type="button" class="btn btn-sm">Copy CSS</button>
+            </div>
+            <pre id="rig-css-output" class="code-export-pre" tabindex="0"></pre>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PLATE 06 — The Discipline of Restraint (Monastic Calm)
+         ================================================================ -->
+    <section id="plate-06" class="container plate" aria-labelledby="plate-06-heading">
+      <div class="plate-meta-row">
+        <div class="plate-index-group">
+          <span class="plate-chamfer" aria-hidden="true">06</span>
+          <span class="plate-kicker">Editorial · Attention Budget</span>
+        </div>
+        <span class="plate-citation">Ref. Stillness amplifies meaning</span>
+      </div>
+
+      <div class="plate-restraint-inner">
+        <div class="prose-stack">
+          <h2 id="plate-06-heading">The Discipline of Restraint</h2>
+          <p>
+            Every element you animate claims a share of the reader’s peripheral vision. When four panels bounce, wobble, and drift at once, the brain stops trusting motion as a signal—it becomes noise to endure.
+          </p>
+          <p>
+            This closing plate is deliberately motionless. Before adding a transition, ask what confusion it removes. If the sentence already reads clearly in stillness, leave the pixels alone.
+          </p>
+        </div>
+
+        <div id="restraint-specimen" class="restraint-specimen">
+          <div class="restraint-grid" aria-label="Attention budget comparison metrics">
+            <div class="restraint-tile">
+              <span class="r-num">01</span>
+              <span class="r-lbl">Primary Focus</span>
+            </div>
+            <div class="restraint-tile">
+              <span class="r-num">260ms</span>
+              <span class="r-lbl">UI Budget</span>
+            </div>
+            <div class="restraint-tile">
+              <span class="r-num">60 fps</span>
+              <span class="r-lbl">Target Frame</span>
+            </div>
+            <div class="restraint-tile">
+              <span class="r-num">0</span>
+              <span class="r-lbl">Idle Loops</span>
+            </div>
+          </div>
+          <div class="restraint-controls">
+            <span id="restraint-status" class="mono" style="font-size:0.75rem;color:var(--ink-muted);">State: Calm (0 competing loops)</span>
+            <button id="restraint-toggle-btn" type="button" class="btn btn-sm">Simulate unrestrained motion</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       COLOPHON — Pocket Principles + Progressive Disclosure Note Slip
+       ================================================================ -->
+  <footer class="colophon">
+    <div class="container">
+      <div class="colophon-grid">
+        <div class="principles-card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3);">
+            <h2 style="font-size:clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);">Pocket Principles</h2>
+            <button id="copy-principles-btn" type="button" class="btn btn-sm">Copy principles</button>
+          </div>
+          <ol class="principles-list">
+            <li><span class="p-idx">01</span><span><strong>Preserve velocity.</strong> Let users interrupt mid-flight without resetting motion timers.</span></li>
+            <li><span class="p-idx">02</span><span><strong>Couple linked mass.</strong> Propagate impulses hierarchically through parent, collar, and child.</span></li>
+            <li><span class="p-idx">03</span><span><strong>Score in beats.</strong> Anticipation, impulse, overshoot, and settle clarify intent even under 600 ms.</span></li>
+            <li><span class="p-idx">04</span><span><strong>Earn every frame.</strong> When stillness communicates clearly, restrain the impulse to animate.</span></li>
+          </ol>
+        </div>
+
+        <form id="reader-note-form" class="note-form" novalidate>
+          <div>
+            <h2 style="font-size:clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);margin-bottom:var(--space-2);">Reader Note Slip</h2>
+            <p style="font-size:var(--text-sm);color:var(--ink-secondary);">
+              Found a motion principle worth adding to Folio II? Leave a concise field note.
+            </p>
+          </div>
+
+          <div class="field-group">
+            <label for="reader-note">Your Note</label>
+            <span id="reader-note-hint" class="field-hint">This demo stores notes locally in your browser session only.</span>
+            <textarea id="reader-note" class="field-input" rows="3" aria-describedby="reader-note-hint" placeholder="e.g., Add a plate comparing scroll-linked parallax vs. pinned narrative reveals..."></textarea>
+          </div>
+
+          <div id="email-disclosure" class="disclosure-grid" aria-hidden="true">
+            <div class="disclosure-inner field-group">
+              <label for="reader-email">Email (optional)</label>
+              <input id="reader-email" class="field-input" type="email" autocomplete="email" tabindex="-1" placeholder="name@studio.example">
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3);">
+            <button id="reader-submit-btn" type="submit" class="btn btn-primary" disabled>Record note</button>
+            <span id="reader-form-status" class="form-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="colophon-bar">
+        <span>KINETA · Folio I — Crafted by <strong class="colophon-author">rizki-kudeng</strong> (M Rizki Arya Nanda)</span>
+        <a href="https://github.com/RIZKI-KUDENG" class="footer-author-link" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          <span>github.com/RIZKI-KUDENG</span>
+        </a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Centralized Polite Live Region for Screen Reader Announcements -->
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>

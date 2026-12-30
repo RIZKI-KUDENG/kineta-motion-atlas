@@ -1,0 +1,153 @@
+/* ==========================================================================
+   KINETA — Design Tokens ("Swiss Kinetic Folio")
+   Color contrast verified for WCAG AA/AAA across light paper & dark chamber.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Paper & Parchment Surfaces */
+  --bg-canvas: #F4EFE6;
+  --bg-parchment: #ECE5D8;
+  --bg-ivory: #FAF7F1;
+
+  /* Anodized Instrument Chamber (Dark Lab Surfaces) */
+  --bg-chamber: #151D1B;
+  --bg-chamber-dock: #1E2926;
+  --bg-chamber-well: #101615;
+  --bg-chamber-hover: #263430;
+
+  /* Ink Colors — Light Surfaces */
+  --ink-primary: #161B19;    /* ~14.8:1 on #F4EFE6 */
+  --ink-secondary: #47524E;  /* ~6.8:1 on #F4EFE6 */
+  --ink-muted: #5A6561;      /* ~5.1:1 on #F4EFE6 (bumped slightly for comfort) */
+
+  /* Ink Colors — Dark Surfaces */
+  --ink-dark-primary: #F2EDE3; /* ~14.2:1 on #151D1B */
+  --ink-dark-secondary: #C5CFCB; /* ~10.6:1 on #151D1B */
+  --ink-dark-muted: #9BA7A2;   /* ~6.8:1 on #151D1B */
+
+  /* Semantic Accents */
+  --accent-vermilion: #B83E24;      /* ~5.1:1 on #F4EFE6 */
+  --accent-vermilion-dark: #E05A3C; /* ~5.4:1 on #151D1B */
+  --accent-vermilion-soft: #F3DFD8;
+  --accent-pine: #1E5245;           /* ~7.7:1 on #F4EFE6 */
+  --accent-pine-dark: #4BA68D;      /* ~6.2:1 on #151D1B */
+  --accent-pine-soft: #DCE8E4;
+  --accent-brass: #8F6112;          /* ~4.8:1 on #F4EFE6 */
+  --accent-brass-dark: #DFAA49;     /* ~8.3:1 on #151D1B */
+
+  /* Rules & Borders */
+  --rule-strong: #252E2B;
+  --rule-subtle: #CFC6B6;
+  --rule-control: #76807C;    /* >= 3.4:1 non-text contrast on #F4EFE6 */
+  --rule-dark: #33433E;       /* crisp chamber dividers */
+  --rule-dark-strong: #5E736C;/* >= 3:1 control border on #151D1B */
+
+  /* Focus Ring */
+  --focus-ring: #B83E24;
+  --focus-ring-dark: #DFAA49;
+
+  /* Typography Stacks */
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Modular Type Scale (clamp max <= 2.5 * min for WCAG 1.4.4 zoom safety) */
+  --text-h1: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
+  --text-h2: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem);
+  --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.9375rem;
+  --text-xs: 0.8125rem;
+  --text-mono: 0.8125rem;
+
+  /* Spacing Rhythm (0.25rem / 4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --plate-gap: clamp(4.5rem, 8vw, 7.5rem);
+  --max-frame: 82.5rem; /* 1320px */
+
+  /* Shape Language — Architectural Precision */
+  --radius-sharp: 2px;
+  --radius-control: 3px;
+  --radius-pivot: 9999px;
+
+  /* Elevation — Flat drafting craft with subtle recessed depth */
+  --shadow-card: 0 1px 0 rgba(22, 27, 25, 0.08), 0 8px 24px -12px rgba(22, 27, 25, 0.14);
+  --shadow-chamber: 0 16px 36px -22px rgba(16, 22, 21, 0.45), inset 0 1px 0 rgba(242, 237, 227, 0.06);
+  --shadow-button: 0 1px 2px rgba(22, 27, 25, 0.08);
+
+  /* Motion Tokens */
+  --dur-micro: 140ms;
+  --dur-ui: 260ms;
+  --dur-choreo: 520ms;
+  --ease-draft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%,
+    1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%,
+    1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%,
+    0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+  );
+
+  /* Target sizes */
+  --target-min: 2.5rem;
+}
+
+@supports not (animation-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-min: 2.75rem;
+  }
+}
+
+/* Forced Colors Mode (Windows High Contrast) */
+@media (forced-colors: active) {
+  :root {
+    --bg-canvas: Canvas;
+    --bg-parchment: Canvas;
+    --bg-ivory: Canvas;
+    --bg-chamber: Canvas;
+    --bg-chamber-dock: Canvas;
+    --bg-chamber-well: Canvas;
+    --bg-chamber-hover: Canvas;
+    --ink-primary: CanvasText;
+    --ink-secondary: CanvasText;
+    --ink-muted: GrayText;
+    --ink-dark-primary: CanvasText;
+    --ink-dark-secondary: CanvasText;
+    --ink-dark-muted: GrayText;
+    --accent-vermilion: Highlight;
+    --accent-vermilion-dark: Highlight;
+    --accent-pine: Highlight;
+    --accent-pine-dark: Highlight;
+    --accent-brass: Highlight;
+    --accent-brass-dark: Highlight;
+    --rule-strong: CanvasText;
+    --rule-subtle: CanvasText;
+    --rule-control: ButtonText;
+    --rule-dark: CanvasText;
+    --rule-dark-strong: CanvasText;
+    --focus-ring: Highlight;
+    --focus-ring-dark: Highlight;
+  }
+}
